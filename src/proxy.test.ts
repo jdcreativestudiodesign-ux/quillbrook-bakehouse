@@ -80,10 +80,14 @@ describe("security headers on every response", () => {
   const byName = Object.fromEntries(SECURITY_HEADERS.map((h) => [h.key, h.value]));
 
   it("switches off every browser feature the site does not use", () => {
-    for (const feature of ["camera", "microphone", "geolocation", "payment", "usb", "browsing-topics"]) {
+    for (const feature of ["camera", "microphone", "geolocation", "payment", "usb"]) {
       expect(byName["Permissions-Policy"]).toContain(`${feature}=()`);
     }
     expect(byName["Permissions-Policy"]).not.toMatch(/=\((?!\))/);
+    // Chrome logs a console warning for names it does not know, so these stay out.
+    for (const unknown of ["browsing-topics", "bluetooth"]) {
+      expect(byName["Permissions-Policy"]).not.toContain(unknown);
+    }
   });
 
   it("sends the standard protections", () => {

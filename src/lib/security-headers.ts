@@ -8,7 +8,6 @@ export const SECURITY_HEADERS = [
     value: [
       "accelerometer=()",
       "autoplay=()",
-      "browsing-topics=()",
       "camera=()",
       "display-capture=()",
       "fullscreen=()",
